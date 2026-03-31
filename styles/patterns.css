@@ -1,0 +1,519 @@
+/* ── Shared demo utilities ─────────────────────────── */
+.demo-container {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ── Pattern 01 — Holy Grail ───────────────────────── */
+.demo-holy-grail {
+  display: grid;
+  grid-template-areas:
+    "header header header"
+    "nav    main   aside"
+    "footer footer footer";
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: 180px 1fr 180px;
+  height: 100%;
+  gap: 0;
+}
+
+.hg-header {
+  grid-area: header;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.hg-nav {
+  grid-area: nav;
+  border-right: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hg-main {
+  grid-area: main;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hg-aside {
+  grid-area: aside;
+  border-left: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hg-footer {
+  grid-area: footer;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px solid var(--border);
+}
+
+/* ── Pattern 02 — Card Masonry ─────────────────────── */
+.demo-masonry {
+  columns: 3;
+  column-gap: 1rem;
+  padding: 1rem;
+  height: 100%;
+  overflow: hidden;
+}
+
+.masonry-card {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+  border-radius: 6px;
+}
+
+/* ── Pattern 03 — Sidebar Scroll ───────────────────── */
+.demo-sidebar {
+  display: flex;
+  height: 100%;
+  overflow: hidden;
+}
+
+.sidebar-rail {
+  width: 180px;
+  flex-shrink: 0;
+  overflow-y: auto;
+  border-right: 1px solid var(--border);
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--bg-surface);
+}
+
+.sidebar-item {
+  height: 32px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.sidebar-main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sidebar-content-block {
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+/* ── Pattern 04 — Sticky Header ────────────────────── */
+.demo-sticky-wrapper {
+  height: 100%;
+  overflow-y: auto;
+  position: relative;
+}
+
+.sticky-header {
+  position: sticky;
+  top: 0;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: box-shadow 0.2s;
+  background: transparent;
+}
+
+.sticky-header.scrolled {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.sticky-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sticky-block {
+  height: 64px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+/* ── Pattern 05 — Split Screen ─────────────────────── */
+.demo-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 100%;
+  overflow: hidden;
+}
+
+.split-image {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid var(--border);
+  position: relative;
+}
+
+.split-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem;
+  gap: 12px;
+  background: var(--bg-surface);
+}
+
+.split-headline {
+  height: 32px;
+  width: 75%;
+  border-radius: 4px;
+}
+
+.split-body-line {
+  height: 16px;
+  border-radius: 4px;
+}
+
+.split-cta {
+  height: 40px;
+  width: 144px;
+  border-radius: 6px;
+  margin-top: 8px;
+}
+
+.split-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.split-content-label {
+  margin-bottom: 4px;
+}
+
+/* ── Pattern 06 — Centered ──────────────────────────── */
+.demo-centered-outer {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  background: var(--bg-primary);
+  position: relative;
+}
+
+.centered-dot {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--amber);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+}
+
+.centered-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 2rem;
+  width: 256px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.centered-headline {
+  height: 24px;
+  width: 160px;
+  border-radius: 4px;
+}
+
+.centered-body {
+  height: 16px;
+  border-radius: 4px;
+}
+
+.centered-btn {
+  height: 40px;
+  width: 128px;
+  border-radius: 6px;
+  margin-top: 4px;
+}
+
+/* ── Pattern 07 — Intrinsic Grid ───────────────────── */
+.demo-intrinsic {
+  padding: 1rem;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.intrinsic-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.col-count-label {
+  font-size: 11px;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.col-count-live {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.intrinsic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1rem;
+}
+
+.intrinsic-card {
+  height: 96px;
+  border-radius: 6px;
+}
+
+/* ── Pattern 08 — Overlapping Cards ────────────────── */
+.demo-overlap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  overflow: hidden;
+}
+
+.overlap-stack {
+  display: grid;
+  grid-template-columns: 1fr;
+  position: relative;
+  width: 340px;
+  height: 260px;
+}
+
+.overlap-card {
+  grid-row: 1;
+  grid-column: 1;
+  width: 192px;
+  height: 128px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 10px 12px;
+  position: relative;
+}
+
+.overlap-card-1 {
+  z-index: 1;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.overlap-card-2 {
+  z-index: 2;
+  margin-left: 32px;
+  margin-top: 32px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+
+.overlap-card-3 {
+  z-index: 3;
+  margin-left: 64px;
+  margin-top: 64px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.16);
+}
+
+.overlap-label {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ── Pattern 09 — Full Bleed ───────────────────────── */
+.demo-fullbleed-outer {
+  height: 100%;
+  overflow-y: auto;
+  background: var(--bg-primary);
+}
+
+.fullbleed-constrained {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  position: relative;
+}
+
+.fullbleed-dashes-left,
+.fullbleed-dashes-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  border-left: 1px dashed var(--border-strong);
+}
+
+.fullbleed-dashes-left  { left: 0; }
+.fullbleed-dashes-right { right: 0; }
+
+.fullbleed-content-block {
+  height: 48px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.fullbleed-element {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  border-radius: 0;
+}
+
+.fullbleed-element-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--amber-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ── Pattern 10 — Nav No JS ─────────────────────────── */
+.demo-nav-njs {
+  height: 100%;
+  background: var(--bg-primary);
+  overflow: hidden;
+}
+
+.nav-njs-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  height: 56px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-amber-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 0;
+}
+
+.nav-logo-pill {
+  width: 80px;
+  height: 28px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.nav-links-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.nav-link-pill {
+  width: 56px;
+  height: 28px;
+  border-radius: 4px;
+}
+
+.nav-hamburger {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+}
+
+/* Hidden checkbox */
+#nav-toggle-demo {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* Mobile dropdown */
+.nav-dropdown {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  background: var(--bg-surface);
+  border-top: 1px solid transparent;
+}
+
+#nav-toggle-demo:checked ~ .nav-dropdown {
+  max-height: 200px;
+  border-top-color: var(--border);
+}
+
+.nav-dropdown-item {
+  display: block;
+  padding: 10px 16px;
+  border-left: 3px solid transparent;
+  cursor: pointer;
+}
+
+.nav-dropdown-item:hover {
+  border-left-color: var(--amber);
+  background: var(--amber-light);
+}
+
+.nav-dropdown-pill {
+  height: 28px;
+  border-radius: 4px;
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-dropdown {
+    transition: none;
+  }
+  .sticky-header {
+    transition: none;
+  }
+}

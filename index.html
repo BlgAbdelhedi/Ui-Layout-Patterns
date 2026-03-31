@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ui-layout-patterns — Wildflowers Studio</title>
+  <meta name="description" content="Interactive CSS layout reference — 10 fundamental patterns with live shimmer demos and copyable CSS." />
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ── Topbar ─────────────────────────────────────── -->
+  <header id="topbar" role="banner">
+    <div class="topbar-logo">
+      <span class="logo-mark" aria-hidden="true">◆</span>
+      <span>ui-layout-patterns</span>
+    </div>
+
+    <div class="topbar-spacer" aria-hidden="true"></div>
+
+    <div class="topbar-right">
+      <div
+        id="pattern-counter"
+        aria-live="polite"
+        aria-label="Pattern counter"
+      >1 / 10</div>
+
+      <button
+        id="btn-code"
+        class="topbar-btn"
+        aria-label="Toggle code view"
+        aria-pressed="false"
+        title="Toggle code view"
+      >&lt;/&gt;</button>
+
+      <button
+        id="btn-menu"
+        class="topbar-btn"
+        aria-label="Open pattern menu"
+        aria-expanded="false"
+        aria-controls="pattern-menu"
+        title="Pattern menu"
+      >☰</button>
+    </div>
+  </header>
+
+  <!-- ── Demo Area ──────────────────────────────────── -->
+  <main id="demo-area" role="main" aria-label="Pattern demo area">
+    <!-- Pattern slides injected by main.js -->
+  </main>
+
+  <!-- ── Bottom Nav ─────────────────────────────────── -->
+  <nav id="bottom-nav" aria-label="Pattern navigation">
+    <button
+      id="btn-prev"
+      class="nav-btn-prev"
+      aria-label="Previous pattern"
+      disabled
+    >← Prev</button>
+
+    <div class="nav-center">
+      <span id="pattern-name">Holy Grail Layout</span>
+      <span id="pattern-concept">grid-template-areas</span>
+    </div>
+
+    <button
+      id="btn-next"
+      class="nav-btn-next"
+      aria-label="Next pattern"
+    >Next →</button>
+  </nav>
+
+</div>
+
+<!-- ── Menu Overlay ───────────────────────────────── -->
+<div id="menu-overlay" aria-hidden="true"></div>
+
+<!-- ── Pattern Menu Drawer ────────────────────────── -->
+<nav
+  id="pattern-menu"
+  role="navigation"
+  aria-label="Pattern list"
+>
+  <div class="menu-header">
+    <span>Patterns</span>
+    <button
+      id="menu-close"
+      class="menu-close"
+      aria-label="Close pattern menu"
+    >✕</button>
+  </div>
+  <ul class="menu-list" id="menu-list" role="list">
+    <!-- Items injected by main.js -->
+  </ul>
+</nav>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+/* ── Code Panel ──────────────────────────────────────── */
+.code-panel {
+  width: 0;
+  overflow: hidden;
+  border-left: 1px solid var(--border);
+  background: var(--bg-code);
+  display: flex;
+  flex-direction: column;
+  transition: width 0.25s ease;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.code-panel.open {
+  width: 50%;
+}
+
+.code-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  background: var(--bg-code);
+}
+
+.copy-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  transition: color 0.15s, border-color 0.15s;
+  cursor: pointer;
+}
+
+.copy-btn:hover {
+  color: var(--amber);
+  border-color: var(--amber);
+}
+
+.copy-btn.copied {
+  color: var(--amber);
+  border-color: var(--amber);
+  background: var(--amber-light);
+}
+
+.code-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: auto;
+  padding: 20px;
+}
+
+.code-block {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-code);
+  white-space: pre;
+  tab-size: 2;
+}
+
+/* Syntax highlighting */
+.tok-prop   { color: var(--text-primary); }
+.tok-val    { color: var(--amber-dark); font-weight: 500; }
+.tok-comment{ color: var(--text-muted); font-style: italic; }
+.tok-sel    { color: #374151; font-weight: 500; }
+.tok-brace  { color: #6b7280; }
+.tok-colon  { color: #9ca3af; }
+
+/* ── Explanation Panel ────────────────────────────────── */
+.explanation-panel {
+  padding: 20px 24px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-surface);
+  flex-shrink: 0;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.explanation-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.explanation-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.explanation-concept {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-muted);
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.explanation-text {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-primary);
+  max-width: 640px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .code-panel {
+    transition: none;
+  }
+}
